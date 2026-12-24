@@ -31,6 +31,15 @@ export default defineConfig({
     ssr: {
       noExternal: ['react-icons'],
     },
+    css: {
+      preprocessorOptions: {
+        scss: {
+          // These warnings won't be fixed in Bootstrap v5.
+          // cf.) https://github.com/twbs/bootstrap/issues/40962
+          silenceDeprecations: ['color-functions', 'global-builtin', 'if-function', 'import'],
+        },
+      },
+    },
   },
   site: 'https://db.agricolajp.dev',
 })

@@ -5,7 +5,8 @@ import { Button, Col, Row, Spinner } from 'react-bootstrap'
 import { FaPrint, FaRegCircleCheck } from 'react-icons/fa6'
 
 import Headline2 from '@/components/common/Headline2'
-import { type PageInfo, getSdk } from '@/libs/api/generated'
+import { getSdk } from '@/libs/api/generated'
+import type { PageInfo } from '@/libs/api/generated-schema-types'
 import { paramsToSearchCondition, searchConditionToWhere } from '@/libs/cards/search'
 import type { CardSummary } from '@/libs/domain/Card'
 import type { CardsSearchCondition } from '@/libs/domain/CardsSearchCondition'
@@ -52,7 +53,7 @@ const CardsExplorer: FC<CardsExplorerProps> = ({ revisionKey, decks, products })
     setPageInfo(res.cards.pageInfo)
     setTotalCount(res.cards.totalCount)
     setIsLoading(false)
-  }, [hasMore, pageInfo, where])
+  }, [hasMore, pageInfo, where, isLoading, sdk])
 
   const onSubmitSearch = useCallback((condition: CardsSearchCondition) => {
     setCards([])
@@ -69,6 +70,7 @@ const CardsExplorer: FC<CardsExplorerProps> = ({ revisionKey, decks, products })
   }, [])
 
   useEffect(() => {
+    const spinner = spinnerRef
     const observer = new IntersectionObserver(
       async entries => {
         if (hasMore && entries.length > 0 && entries[0].isIntersecting) {
@@ -77,11 +79,11 @@ const CardsExplorer: FC<CardsExplorerProps> = ({ revisionKey, decks, products })
       },
       { threshold: 1.0 },
     )
-    if (spinnerRef.current) observer.observe(spinnerRef.current)
+    if (spinner.current) observer.observe(spinner.current)
     return () => {
-      if (spinnerRef.current) observer.unobserve(spinnerRef.current)
+      if (spinner.current) observer.disconnect()
     }
-  }, [hasMore, spinnerRef, fetchMore])
+  }, [hasMore, fetchMore])
 
   let translationPrintPath = `/${revisionKey}/cards-translation-print/`
   if (window.location.search) {

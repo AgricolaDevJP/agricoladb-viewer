@@ -1,4 +1,4 @@
-import '@fontsource/noto-sans-jp/'
+import '@fontsource/noto-sans-jp'
 import type { APIContext } from 'astro'
 import { GraphQLClient } from 'graphql-request'
 import fs from 'node:fs/promises'
@@ -36,7 +36,7 @@ export async function GET({ props }: APIContext) {
   const notoSansData = await fs.readFile('./src/fonts/NotoSans/NotoSans-Bold.ttf')
   const notoSansJpData = await fs.readFile('./src/fonts/NotoSansJP/NotoSansJP-Bold.ttf')
   const notoEmojiData = await fs.readFile('./src/fonts/NotoEmoji/NotoEmoji-Bold.ttf')
-  const svg = await satori(CardOgImage({ card: props.card }), {
+  const svg = await satori(await CardOgImage({ card: props.card }), {
     width: 800,
     height: 418,
     fonts: [

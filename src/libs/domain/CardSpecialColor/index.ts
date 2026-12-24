@@ -5,5 +5,5 @@ const cardSpecialColorKeys = [
 
 export type CardSpecialColorKey = (typeof cardSpecialColorKeys)[number]
 
-export const isCardSpecialColorKey = (value: String): value is CardSpecialColorKey =>
+export const isCardSpecialColorKey = (value: string): value is CardSpecialColorKey =>
   cardSpecialColorKeys.includes(value as CardSpecialColorKey)

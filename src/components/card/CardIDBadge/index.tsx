@@ -9,7 +9,10 @@ import { isNonNullable, unreachable } from '@/libs/utils/types'
 import styles from './index.module.scss'
 
 type CardIDBadgeProps = Readonly<{
-  card: Pick<CardDetail, 'printedID' | 'cardType' | 'cardSpecialColor'>
+  card: Pick<CardDetail, 'printedID'> & {
+    cardType: Pick<CardDetail['cardType'], 'key'>
+    cardSpecialColor: Pick<NonNullable<CardDetail['cardSpecialColor']>, 'key'> | null
+  }
 }>
 
 const CardIDBadge: FC<CardIDBadgeProps> = ({ card }) => {

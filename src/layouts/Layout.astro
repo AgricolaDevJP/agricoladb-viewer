@@ -25,6 +25,7 @@ const description =
 const ogImagePath = ogImage?.path ?? '/ogimage.png'
 const ogImageFullPath = new URL(ogImagePath, Astro.site).toString()
 const ogImageAlt = ogImage?.alt ?? 'Agricola DB: Agricola Database for Japanese'
+const date = new Date()
 ---
 
 <!doctype html>
@@ -86,7 +87,7 @@ const ogImageAlt = ogImage?.alt ?? 'Agricola DB: Agricola Database for Japanese'
       </header>
       <main class="mt-5"><slot /></main>
       <footer class="footer mt-auto">
-        <Footer />
+        <Footer date={date} />
       </footer>
     </div>
   </body>
