@@ -1,8 +1,7 @@
 import { format } from 'date-fns'
 import type { FC } from 'react'
 
-const Footer: FC = () => {
-  const date = new Date()
+const Footer: FC<{ date: Date }> = ({ date }) => {
   return (
     <div className="bg-light py-3 mt-5">
       <div className="text-center">

@@ -22,5 +22,5 @@ const cardTypeKeys = [
 
 export type CardTypeKey = (typeof cardTypeKeys)[number]
 
-export const isCardTypeKey = (value: String): value is CardTypeKey =>
+export const isCardTypeKey = (value: string): value is CardTypeKey =>
   cardTypeKeys.includes(value as CardTypeKey)

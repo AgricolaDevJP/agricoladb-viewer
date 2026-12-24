@@ -20,6 +20,15 @@ type CardsSearchFormProps = Readonly<{
   onSubmit: (c: CardsSearchCondition) => void
 }>
 
+const formNames = {
+  product: 'product',
+  deck: 'deck',
+  cardType: 'cardType',
+  nameJa: 'nameJa',
+  nameEn: 'nameEn',
+  description: 'description',
+} as const
+
 const CardsSearchForm: FC<CardsSearchFormProps> = ({
   decks,
   products,
@@ -27,15 +36,6 @@ const CardsSearchForm: FC<CardsSearchFormProps> = ({
   onSubmit,
 }) => {
   const [disableSubmit, setDisableSubmit] = useState<boolean>(true)
-
-  const formNames = {
-    product: 'product',
-    deck: 'deck',
-    cardType: 'cardType',
-    nameJa: 'nameJa',
-    nameEn: 'nameEn',
-    description: 'description',
-  } as const
 
   const [lastSelectedCardType, setLastSelectedCardType] = useState<string>()
 

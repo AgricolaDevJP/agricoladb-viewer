@@ -53,7 +53,7 @@ const CardsExplorer: FC<CardsExplorerProps> = ({ revisionKey, decks, products })
     setPageInfo(res.cards.pageInfo)
     setTotalCount(res.cards.totalCount)
     setIsLoading(false)
-  }, [hasMore, pageInfo, where])
+  }, [hasMore, pageInfo, where, isLoading, sdk])
 
   const onSubmitSearch = useCallback((condition: CardsSearchCondition) => {
     setCards([])
@@ -70,6 +70,7 @@ const CardsExplorer: FC<CardsExplorerProps> = ({ revisionKey, decks, products })
   }, [])
 
   useEffect(() => {
+    const spinner = spinnerRef
     const observer = new IntersectionObserver(
       async entries => {
         if (hasMore && entries.length > 0 && entries[0].isIntersecting) {
@@ -78,11 +79,11 @@ const CardsExplorer: FC<CardsExplorerProps> = ({ revisionKey, decks, products })
       },
       { threshold: 1.0 },
     )
-    if (spinnerRef.current) observer.observe(spinnerRef.current)
+    if (spinner.current) observer.observe(spinner.current)
     return () => {
-      if (spinnerRef.current) observer.unobserve(spinnerRef.current)
+      if (spinner.current) observer.disconnect()
     }
-  }, [hasMore, spinnerRef, fetchMore])
+  }, [hasMore, fetchMore])
 
   let translationPrintPath = `/${revisionKey}/cards-translation-print/`
   if (window.location.search) {

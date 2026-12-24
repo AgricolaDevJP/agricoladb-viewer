@@ -58,6 +58,7 @@
     "prettier-plugin-astro-organize-imports": "^0.4.14",
     "purgecss": "^8.0.0",
     "sass": "^1.109.0",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.77.0"
   }
 }

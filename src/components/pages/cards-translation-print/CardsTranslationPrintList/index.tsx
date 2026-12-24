@@ -37,7 +37,7 @@ const CardsTranslationPrintList: FC<CardsTranslationPrintListProps> = ({ revisio
       setIsLoaded(true)
     }
     fetch()
-  }, [])
+  }, [isLoading, sdk, where])
 
   useEffect(() => {
     if (isLoaded) {
