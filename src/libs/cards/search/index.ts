@@ -1,4 +1,4 @@
-import type { CardTypeWhereInput, CardWhereInput } from '@/libs/api/generated'
+import type { CardTypeWhereInput, CardWhereInput } from '@/libs/api/generated-schema-types'
 import {
   type CardTypeCondition,
   type CardsSearchCondition,

@@ -1,8 +1,8 @@
 import {
   type ChangeEventHandler,
   type FC,
-  type FormEventHandler,
   type MouseEventHandler,
+  type SubmitEventHandler,
   useCallback,
   useState,
 } from 'react'
@@ -55,7 +55,7 @@ const CardsSearchForm: FC<CardsSearchFormProps> = ({
     setLastSelectedCardType(e.currentTarget.value)
   }, [])
 
-  const _onSubmit: FormEventHandler<HTMLFormElement> = useCallback(
+  const _onSubmit: SubmitEventHandler<HTMLFormElement> = useCallback(
     e => {
       e.preventDefault()
       const formData = new FormData(e.currentTarget)
