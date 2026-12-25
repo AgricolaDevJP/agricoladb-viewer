@@ -1,5 +1,6 @@
 ---
 import Footer from '@/components/layout/Footer'
+import type { ServerVersion } from '@/components/layout/Footer'
 import Header from '@/components/layout/Header'
 import '@fontsource/noto-sans-jp/400.css'
 import { SEO } from 'astro-seo'
@@ -26,6 +27,30 @@ const ogImagePath = ogImage?.path ?? '/ogimage.png'
 const ogImageFullPath = new URL(ogImagePath, Astro.site).toString()
 const ogImageAlt = ogImage?.alt ?? 'Agricola DB: Agricola Database for Japanese'
 const date = new Date()
+
+let serverVersion: ServerVersion | undefined
+try {
+  const response = await fetch('http://localhost:8000/version.json')
+  if (!response.ok) {
+    throw new Error(`HTTP ${response.status}`)
+  }
+  const version = await response.json()
+  if (
+    typeof version === 'object' &&
+    version !== null &&
+    typeof version.version === 'string' &&
+    typeof version.date === 'string'
+  ) {
+    serverVersion = {
+      version: version.version,
+      date: version.date,
+    }
+  } else {
+    console.warn('Ignoring invalid server version response')
+  }
+} catch (error) {
+  console.warn('Could not read server version:', error)
+}
 ---
 
 <!doctype html>
@@ -87,7 +112,7 @@ const date = new Date()
       </header>
       <main class="mt-5"><slot /></main>
       <footer class="footer mt-auto">
-        <Footer date={date} />
+        <Footer date={date} serverVersion={serverVersion} />
       </footer>
     </div>
   </body>
