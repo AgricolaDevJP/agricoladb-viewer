@@ -1,5 +1,11 @@
 # Changelog
 
+## [v2.2.0](https://github.com/AgricolaDevJP/agricoladb-viewer/compare/v2.1.3...v2.2.0) - 2026-12-25
+
+- show server version by @Arthur1 in https://github.com/AgricolaDevJP/agricoladb-viewer/pull/163
+- Update dependency graphql to v17 by @renovate[bot] in https://github.com/AgricolaDevJP/agricoladb-viewer/pull/159
+- Update dependency purgecss to v9 by @renovate[bot] in https://github.com/AgricolaDevJP/agricoladb-viewer/pull/160
+
 ## [v2.1.3](https://github.com/AgricolaDevJP/agricoladb-viewer/compare/v2.1.2...v2.1.3) - 2026-12-24
 
 - add dist archive to release by @Arthur1 in https://github.com/AgricolaDevJP/agricoladb-viewer/pull/140
