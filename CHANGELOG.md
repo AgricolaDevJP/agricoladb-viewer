@@ -1,5 +1,9 @@
 # Changelog
 
+## [v2.3.0](https://github.com/AgricolaDevJP/agricoladb-viewer/compare/v2.2.1...v2.3.0) - 2026-12-31
+
+- sitemap by @Arthur1 in https://github.com/AgricolaDevJP/agricoladb-viewer/pull/168
+
 ## [v2.2.1](https://github.com/AgricolaDevJP/agricoladb-viewer/compare/v2.2.0...v2.2.1) - 2026-12-31
 
 - fix loading loop on CardsTranslationPrint by @Arthur1 in https://github.com/AgricolaDevJP/agricoladb-viewer/pull/165
