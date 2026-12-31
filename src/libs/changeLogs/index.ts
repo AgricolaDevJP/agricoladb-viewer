@@ -38,4 +38,9 @@ export const changeLogs: readonly ChangeLog[] = [
     timestamp: parseISO('2024-05-19'),
     description: 'カード一覧画面において翻訳シート印刷機能をリリースしました',
   },
+  {
+    id: 6,
+    timestamp: parseISO('2027-01-01'),
+    description: 'Ephippariusデッキのカードを追加しました',
+  },
 ] as const
