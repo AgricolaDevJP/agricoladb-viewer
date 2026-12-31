@@ -1,5 +1,10 @@
 # Changelog
 
+## [v2.2.1](https://github.com/AgricolaDevJP/agricoladb-viewer/compare/v2.2.0...v2.2.1) - 2026-12-31
+
+- fix loading loop on CardsTranslationPrint by @Arthur1 in https://github.com/AgricolaDevJP/agricoladb-viewer/pull/165
+- Ephipparius deck by @Arthur1 in https://github.com/AgricolaDevJP/agricoladb-viewer/pull/167
+
 ## [v2.2.0](https://github.com/AgricolaDevJP/agricoladb-viewer/compare/v2.1.3...v2.2.0) - 2026-12-25
 
 - show server version by @Arthur1 in https://github.com/AgricolaDevJP/agricoladb-viewer/pull/163
