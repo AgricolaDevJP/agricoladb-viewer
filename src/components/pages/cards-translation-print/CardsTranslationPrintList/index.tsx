@@ -1,5 +1,5 @@
 import { GraphQLClient } from 'graphql-request'
-import { type FC, useEffect, useState } from 'react'
+import { type FC, useEffect, useMemo, useState } from 'react'
 
 import { getSdk } from '@/libs/api/generated'
 import { paramsToSearchCondition, searchConditionToWhere } from '@/libs/cards/search'
@@ -19,25 +19,36 @@ const CardsTranslationPrintList: FC<CardsTranslationPrintListProps> = ({ revisio
   const [isLoading, setIsLoading] = useState<boolean>(false)
   const [isLoaded, setIsLoaded] = useState<boolean>(false)
 
-  const params = new URLSearchParams(window.location.search)
-  const searchCondition = paramsToSearchCondition(params)
-  const where = searchConditionToWhere(revisionKey, searchCondition)
+  const where = useMemo(() => {
+    const params = new URLSearchParams(window.location.search)
+    const searchCondition = paramsToSearchCondition(params)
+    return searchConditionToWhere(revisionKey, searchCondition)
+  }, [revisionKey])
 
-  const client = new GraphQLClient('https://api.db.agricolajp.dev/graphql')
-  const sdk = getSdk(client)
+  const sdk = useMemo(
+    () => getSdk(new GraphQLClient('https://api.db.agricolajp.dev/graphql')),
+    [],
+  )
 
   useEffect(() => {
-    const fetch = async () => {
-      if (isLoading) return
+    let isCancelled = false
+
+    const fetchCards = async () => {
       setIsLoading(true)
+      setIsLoaded(false)
       const res = await sdk.GetCardsListForPrint({ where })
+      if (isCancelled) return
       const cards = res.cards?.edges?.map(e => e?.node).filter(isNonNullable) ?? []
       setCards(cards)
       setIsLoading(false)
       setIsLoaded(true)
     }
-    fetch()
-  }, [isLoading, sdk, where])
+    fetchCards()
+
+    return () => {
+      isCancelled = true
+    }
+  }, [sdk, where])
 
   useEffect(() => {
     if (isLoaded) {
