@@ -222,8 +222,8 @@ importers:
         specifier: ^7.5.3
         version: 7.5.3(@types/node@26.6.12)(@typescript-eslint/types@8.77.0)(jiti@2.7.0)(sass@1.109.0)(yaml@2.9.1)
       astro-purgecss:
-        specifier: ^7.0.2
-        version: 7.0.2(astro@7.5.3(@types/node@26.6.12)(@typescript-eslint/types@8.77.0)(jiti@2.7.0)(sass@1.109.0)(yaml@2.9.1))(purgecss@9.1.0)
+        specifier: ^7.0.4
+        version: 7.0.5(astro@7.5.3(@types/node@26.6.12)(@typescript-eslint/types@8.77.0)(jiti@2.7.0)(sass@1.109.0)(yaml@2.9.1))(purgecss@9.1.0)
       astro-seo:
         specifier: ^1.2.0
         version: 1.2.0
@@ -2124,8 +2124,8 @@ packages:
     resolution: {integrity: sha512-WavQUarfgwSbpCq4xsdcIBdX5KArfI2d6DD8EIloJIMthnB1508iNpx4C77EhUyMd03LpEt8HAPzwF/cG0V39g==}
     engines: {node: ^22.22.3 || ^24.16.0 || >=26.3.0}
 
-  astro-purgecss@7.0.2:
-    resolution: {integrity: sha512-c0hRC1SZPHV8iKwR6cnRbD74DBn3mVDnR+6i+gD5uaQTAAz/maE3/NVk36mMhuYrcAYE0nlyeKt4e6j1BPl4+A==}
+  astro-purgecss@7.0.5:
+    resolution: {integrity: sha512-d4b2UvhMsFoX2V9qymeCYlVgFVe1woM9fdkRQ4CdQxtesFSP0MTXzuNhpXLG3yXqZCOvkU+ww1/1gUCBlOpcmQ==}
     peerDependencies:
       astro: ^7.0.0
       purgecss: ^8.0.0
@@ -6101,7 +6101,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  astro-purgecss@7.0.2(astro@7.5.3(@types/node@26.6.12)(@typescript-eslint/types@8.77.0)(jiti@2.7.0)(sass@1.109.0)(yaml@2.9.1))(purgecss@9.1.0):
+  astro-purgecss@7.0.5(astro@7.5.3(@types/node@26.6.12)(@typescript-eslint/types@8.77.0)(jiti@2.7.0)(sass@1.109.0)(yaml@2.9.1))(purgecss@9.1.0):
     dependencies:
       astro: 7.5.3(@types/node@26.6.12)(@typescript-eslint/types@8.77.0)(jiti@2.7.0)(sass@1.109.0)(yaml@2.9.1)
       purgecss: 9.1.0
